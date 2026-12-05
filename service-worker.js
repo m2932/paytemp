@@ -10,7 +10,7 @@ const STATIC_DATA = [
     './manifest.json'
 ];
 
-const CACHE_NAME = 'cache_v3.1';
+const CACHE_NAME = 'cache_v3.2';
 
 self.addEventListener('install', (event) => {
     event.waitUntil(

@@ -345,10 +345,19 @@ const checkAllIsPayed = () => {
 };
 
 const deleteAllPayed = () => {
-    for (const id of Object.keys(payList)) {
-        if (payList[id].isPayed === "checked") {
-            deleteItem(id);
-        }
+    const payedIds = Object.keys(payList).filter((id) => payList[id].isPayed === "checked");
+    if (payedIds.length === 0) {
+        window.alert("削除対象の精算済みデータはありません。");
+        return;
+    }
+    const confirmed = window.confirm(
+        `精算済みのデータ（${payedIds.length}件）をすべて削除します。よろしいですか？\n※この操作は取り消せません。`
+    );
+    if (!confirmed) {
+        return;
+    }
+    for (const id of payedIds) {
+        deleteItem(id);
     }
     init();
 };
