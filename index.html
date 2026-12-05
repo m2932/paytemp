@@ -2,65 +2,108 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <script type="text/javascript" src="./app.js"></script>
-    
-    <title>PayTemp</title>
-    <!-- Required meta tags -->
-    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <!-- Bootstrap CSS -->
-    <link href="./css/bootstrap.min.css" rel="stylesheet">
- 
-    <!-- style.css -->
-    <!-- <link rel="stylesheet" href="css/style.css"> -->
- 
-    <!-- Optional JavaScript -->
-    <script src="./js/jquery-3.4.1.slim.min.js"></script>
-    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
-    <script src="./js/bootstrap.bundle.min.js"></script>
-
-    <style>
-        .ispayed-checked {
-            opacity: 0.5;
-        }
-        .font-small {
-            font-size: 0.7rem;
-    }
-    </style>
-
-    <script>
-        // この記述を追記
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker
-                .register('./service-worker.js') // ここはservice-worker.jsのパスを指定
-                .then(registration => {
-                    // 登録成功
-                    registration.onupdatefound = () => {
-                        console.log('アップデートがあります！');
-                        registration.update();
-                    }
-                });
-        }
-        // この記述を追記　ここまで
-        </script>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <title>PayTemp</title>
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/style.css">
     <link rel="manifest" href="manifest.json">
+    <script src="./app.js" defer></script>
+    <script src="./backup.js" defer></script>
 </head>
 <body>
     <nav class="navbar sticky-top navbar-light bg-light">
         <a class="navbar-brand" href="#">PayTemp</a>
-        <div id="total_value">0</div>
+        <div class="navbar-actions">
+            <div id="total_value" class="total-display" aria-label="未精算合計金額">0</div>
+            <div class="menu-wrapper">
+                <button type="button"
+                        id="menu-toggle-btn"
+                        class="btn btn-outline-secondary btn-sm menu-trigger"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="main-dropdown-menu"
+                        aria-label="メニューを開く">&#8942;</button>
+                <div id="main-dropdown-menu" class="custom-dropdown-menu" role="menu" hidden>
+                    <button type="button" id="btn-backup-share" class="custom-dropdown-item" role="menuitem">
+                        共有してバックアップ (Drive等)
+                    </button>
+                    <button type="button" id="btn-backup-download" class="custom-dropdown-item" role="menuitem">
+                        端末にJSON保存
+                    </button>
+                    <div class="custom-dropdown-divider" role="separator"></div>
+                    <button type="button" id="btn-restore-backup" class="custom-dropdown-item" role="menuitem">
+                        バックアップから復元
+                    </button>
+                </div>
+            </div>
+        </div>
     </nav>
 
     <div class="container">
-        <ul class="list-group list-group-flush" id="payList">
-        </ul>
-        <div class="btn-group" role="group" aria-label="Basic example">
-            <button type="button" class="btn btn-secondary" onclick="checkAllIsPayed()">Done All</button>
-            <button type="button" class="btn btn-secondary" onclick="switchAppearPayed()">Show All</button>
-            <button type="button" class="btn btn-secondary" onclick="deleteAllPayed()">Delete All</button>
+        <div id="status-alert-area" class="status-alert-area" aria-live="polite"></div>
+
+        <ul class="list-group list-group-flush" id="payList"></ul>
+
+        <div class="btn-group mt-2 mb-4" role="group" aria-label="一括操作">
+            <button type="button" id="btn-done-all" class="btn btn-secondary">Done All</button>
+            <button type="button" id="btn-show-all" class="btn btn-secondary">Show All</button>
+            <button type="button" id="btn-delete-all" class="btn btn-secondary">Delete All</button>
         </div>
     </div>
-    <script>init();</script>
+
+    <input type="file" id="restore-file-input" class="visually-hidden-input" accept=".json,application/json">
+
+    <div id="restore-modal"
+         class="modal-backdrop-custom"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="restore-modal-title"
+         hidden>
+        <div class="modal-panel">
+            <div class="modal-panel-header">
+                <h2 id="restore-modal-title" class="modal-panel-title">バックアップの復元確認</h2>
+                <button type="button" id="restore-modal-close" class="status-alert-close" aria-label="閉じる">&times;</button>
+            </div>
+            <div class="modal-panel-body">
+                <div class="restore-meta-list">
+                    <div class="restore-meta-row">
+                        <span class="restore-meta-label">ファイル名</span>
+                        <span id="restore-meta-filename" class="restore-meta-value"></span>
+                    </div>
+                    <div class="restore-meta-row">
+                        <span class="restore-meta-label">バックアップ日時</span>
+                        <span id="restore-meta-date" class="restore-meta-value"></span>
+                    </div>
+                    <div class="restore-meta-row">
+                        <span class="restore-meta-label">バックアップ件数</span>
+                        <span id="restore-meta-count" class="restore-meta-value"></span>
+                    </div>
+                    <div class="restore-meta-row">
+                        <span class="restore-meta-label">現在のローカル件数</span>
+                        <span id="restore-meta-current" class="restore-meta-value"></span>
+                    </div>
+                </div>
+
+                <fieldset class="restore-mode-group">
+                    <legend class="restore-mode-legend">復元方法を選択してください</legend>
+                    <label class="restore-mode-option">
+                        <input type="radio" name="restore-mode" value="overwrite" checked>
+                        <strong>上書き復元</strong>
+                        <span class="restore-mode-desc">現在の立替データをすべてバックアップの内容に置き換えます。</span>
+                    </label>
+                    <label class="restore-mode-option">
+                        <input type="radio" name="restore-mode" value="merge">
+                        <strong>マージ復元</strong>
+                        <span class="restore-mode-desc">現在のデータを残しつつ、同じIDは更新・新規IDは追加します。</span>
+                    </label>
+                </fieldset>
+            </div>
+            <div class="modal-panel-footer">
+                <button type="button" id="restore-modal-cancel" class="btn btn-secondary btn-sm">キャンセル</button>
+                <button type="button" id="restore-modal-confirm" class="btn btn-primary btn-sm">復元を実行</button>
+            </div>
+        </div>
+    </div>
 </body>
-</html>
 </html>

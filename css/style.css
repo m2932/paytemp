@@ -1,0 +1,239 @@
+.ispayed-checked {
+    opacity: 0.5;
+}
+
+.font-small {
+    font-size: 0.7rem;
+}
+
+.btn-circle-sm {
+    width: 1.7rem;
+    height: 1.7rem;
+    line-height: 1;
+}
+
+/* Navbar right controls & dropdown */
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.total-display {
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+.menu-wrapper {
+    position: relative;
+}
+
+.menu-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.custom-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    right: 0;
+    z-index: 1050;
+    min-width: 15.5rem;
+    padding: 0.4rem 0;
+    background-color: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 0.25rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.custom-dropdown-menu[hidden] {
+    display: none;
+}
+
+.custom-dropdown-item {
+    display: block;
+    width: 100%;
+    padding: 0.5rem 1rem;
+    clear: both;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: #212529;
+    text-align: left;
+    white-space: nowrap;
+    background-color: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.custom-dropdown-item:hover,
+.custom-dropdown-item:focus {
+    color: #16181b;
+    background-color: #f8f9fa;
+    outline: none;
+}
+
+.custom-dropdown-divider {
+    height: 0;
+    margin: 0.35rem 0;
+    overflow: hidden;
+    border-top: 1px solid #e9ecef;
+}
+
+/* Hidden file input */
+.visually-hidden-input {
+    display: none;
+}
+
+/* Status notification banner */
+.status-alert-area {
+    margin-top: 0.75rem;
+}
+
+.status-alert-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.status-alert-close {
+    background: transparent;
+    border: 0;
+    font-size: 1.25rem;
+    line-height: 1;
+    color: inherit;
+    opacity: 0.7;
+    cursor: pointer;
+    padding: 0 0.25rem;
+}
+
+.status-alert-close:hover {
+    opacity: 1;
+}
+
+/* Restore Confirmation Modal */
+.modal-backdrop-custom {
+    position: fixed;
+    inset: 0;
+    z-index: 1060;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-backdrop-custom[hidden] {
+    display: none;
+}
+
+.modal-panel {
+    width: 100%;
+    max-width: 28rem;
+    background-color: #fff;
+    border-radius: 0.35rem;
+    box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+.modal-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1.15rem;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.modal-panel-title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.modal-panel-body {
+    padding: 1rem 1.15rem;
+    font-size: 0.9rem;
+}
+
+.restore-meta-list {
+    margin: 0 0 1rem 0;
+    padding: 0.65rem 0.85rem;
+    background-color: #f8f9fa;
+    border-radius: 0.25rem;
+    border: 1px solid #e9ecef;
+}
+
+.restore-meta-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.3rem;
+}
+
+.restore-meta-row:last-child {
+    margin-bottom: 0;
+}
+
+.restore-meta-label {
+    color: #6c757d;
+    flex-shrink: 0;
+}
+
+.restore-meta-value {
+    font-weight: 600;
+    text-align: right;
+    word-break: break-all;
+}
+
+.restore-mode-group {
+    border: 0;
+    padding: 0;
+    margin: 0;
+}
+
+.restore-mode-legend {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.restore-mode-option {
+    display: block;
+    padding: 0.55rem 0.75rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid #dee2e6;
+    border-radius: 0.25rem;
+    cursor: pointer;
+}
+
+.restore-mode-option:hover {
+    background-color: #f8f9fa;
+}
+
+.restore-mode-option input[type="radio"] {
+    margin-right: 0.45rem;
+}
+
+.restore-mode-desc {
+    display: block;
+    margin-left: 1.3rem;
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+.modal-panel-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 0.75rem 1.15rem;
+    border-top: 1px solid #dee2e6;
+    background-color: #f8f9fa;
+}
